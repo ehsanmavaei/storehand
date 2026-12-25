@@ -69,16 +69,20 @@ export async function loadConversationMessages(
     )
     .orderBy(asc(messages.createdAt));
 
-  return rows.flatMap((row) => {
+  const seen = new Set<string>();
+  return rows.flatMap((row, index) => {
     if (!isStoredParts(row.parts)) {
       return [];
     }
     if (row.role !== "user" && row.role !== "assistant" && row.role !== "system") {
       return [];
     }
+    const baseId = row.parts.uiId || row.id;
+    const id = seen.has(baseId) ? `${baseId}-${index}` : baseId;
+    seen.add(id);
     return [
       {
-        id: row.parts.uiId,
+        id,
         role: row.role,
         parts: row.parts.parts,
       } satisfies UIMessage,

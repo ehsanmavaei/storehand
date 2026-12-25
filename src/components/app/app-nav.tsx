@@ -9,6 +9,8 @@ const links = [
   { href: "/app", label: "Assistant" },
   { href: "/app/products", label: "Products" },
   { href: "/app/orders", label: "Orders" },
+  { href: "/app/approvals", label: "Approvals" },
+  { href: "/app/activity", label: "Activity" },
 ];
 
 export function AppNav({
@@ -86,7 +88,7 @@ export function AppNav({
         aria-label="Main"
         className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-surface md:hidden"
       >
-        <div className="grid grid-cols-3">
+        <div className="grid grid-cols-5">
           {links.map((link) => {
             const active =
               link.href === "/app"
@@ -97,7 +99,7 @@ export function AppNav({
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex h-14 min-h-11 items-center justify-center text-base ${
+                className={`flex h-14 min-h-11 items-center justify-center px-1 text-center text-xs ${
                   active ? "font-semibold text-primary" : "text-secondary-text"
                 }`}
               >

@@ -10,6 +10,7 @@ import {
   YAxis,
 } from "recharts";
 import { formatMoney } from "@/lib/money";
+import { ProposalCard, type PublicProposal } from "./proposal-card";
 
 type ToolOutput = {
   kind?: string;
@@ -274,6 +275,23 @@ export function ToolResultView({ output }: { output: unknown }) {
         />
         <ShortenedNote output={data} />
       </div>
+    );
+  }
+
+  if (data.kind === "proposal") {
+    const proposal = (data as { proposal?: PublicProposal }).proposal;
+    if (!proposal) {
+      return null;
+    }
+    return <ProposalCard proposal={proposal} />;
+  }
+
+  if (data.kind === "proposalError") {
+    return (
+      <p className="text-sm text-danger">
+        {(data as { message?: string }).message ??
+          "The change could not be prepared."}
+      </p>
     );
   }
 

@@ -6,7 +6,7 @@ A store change can alter prices or stock. The model can misunderstand a request 
 
 ## Why previews can become out of date
 
-A preview is a snapshot. If a product changes after the preview was made, applying the old preview could overwrite newer work. The approval step will compare saved versions and refuse a stale proposal.
+A preview is a snapshot. If a product changes after the preview was made, applying the old preview could overwrite newer work. The approval step compares saved versions and refuses a stale proposal.
 
 ## Why demo stores are separate
 

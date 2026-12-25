@@ -39,9 +39,9 @@ function progressFromMessages(messages: UIMessage[], status: string): string | n
 function MessageList({ messages }: { messages: UIMessage[] }) {
   return (
     <div className="space-y-4">
-      {messages.map((message) => (
+      {messages.map((message, messageIndex) => (
         <article
-          key={message.id}
+          key={`${message.id}-${messageIndex}`}
           className={`rounded-[10px] border border-border p-4 ${
             message.role === "user" ? "bg-accent" : "bg-surface"
           }`}
@@ -123,6 +123,7 @@ export function AssistantChat({
     },
     onFinish: () => {
       pendingText.current = "";
+      window.dispatchEvent(new Event("storehand:proposals-changed"));
     },
   });
 
@@ -173,7 +174,7 @@ export function AssistantChat({
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
       <section
         className="flex min-h-[28rem] flex-col rounded-[10px] border border-border bg-surface shadow-[var(--shadow-soft)]"
         style={{

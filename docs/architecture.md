@@ -19,4 +19,4 @@ Phase 3 adds one-click private demo stores, Better Auth email and password accou
 
 Phase 4 adds the Assistant page, saved conversations, streaming answers, and eight read-only tools. The server passes the current store into those tools. Demo answers use Cloudflare Workers AI. Daily demo usage is counted in PostgreSQL. A real store without its own key is asked for a key and never uses the demo key.
 
-Later phases add approval. The AI will be able to prepare changes. It will not be able to apply a change. A person must press Approve.
+Phase 5 adds six proposal tools, proposal cards, the Approvals page and the Activity page. A proposal tool can only save a pending preview. Approval is a normal API route that a person starts by pressing Approve. The server applies the change in one PostgreSQL transaction, or changes nothing.

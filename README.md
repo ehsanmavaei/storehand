@@ -10,7 +10,7 @@ Live demo: not deployed yet.
 - Prepares changes such as a discount, with old and new prices, and waits for approval.
 - Records approved changes so they can be reviewed and, when it is safe, undone.
 
-This repository is at Phase 4: the assistant can read store data and answer with tables and small charts. Approval of changes comes later.
+This repository is at Phase 5: the assistant can prepare a change, and the owner must press Approve before anything is applied.
 
 ## How approval keeps the store safe
 
@@ -106,7 +106,7 @@ No AI quality test set has been run yet. That work belongs to Phase 7.
 
 ## Known limits
 
-- Phase 4 includes the reading assistant. It cannot change the store yet.
+- Phase 5 can prepare and approve changes. A new account still needs its own AI key, which comes in Phase 6.
 - A new account store starts empty. CSV import and the owner's own AI key come in Phase 6.
 - Demo stores expire after 24 hours. Each visitor can start 20 demo stores a day.
 - Demo assistant answers use Cloudflare Workers AI, with 10 messages per visitor and 80 messages in total each day. When that limit is reached, the rest of the demo still works and a recorded example is shown.

@@ -23,7 +23,7 @@ import {
 import { ASSISTANT_LIMITS } from "@/server/ai/limits";
 import { createDemoModel, resolveAssistantAccess } from "@/server/ai/provider";
 import { recordedExampleMessages, RECORDED_EXAMPLE_LABEL } from "@/server/ai/recorded-example";
-import { createReadTools } from "@/server/ai/tools";
+import { createAssistantTools } from "@/server/ai/proposal-tools";
 import { consumeDemoAiUsage, demoVisitorScope } from "@/server/ai/usage";
 import { getDb } from "@/server/db/client";
 import { resolveStoreFromRequest } from "@/server/db/request-store";
@@ -101,13 +101,21 @@ export async function POST(request: Request) {
 
   const conversation = await getOrCreateConversation(db, store.id);
   const previous = await loadConversationMessages(db, store.id, conversation.id);
+  const incomingId = incoming.at(-1)?.id;
   const userMessage: UIMessage = {
-    id: incoming.at(-1)?.id ?? crypto.randomUUID(),
+    id:
+      incomingId && !previous.some((message) => message.id === incomingId)
+        ? incomingId
+        : crypto.randomUUID(),
     role: "user",
     parts: [{ type: "text", text: userText }],
   };
   const history = historyForModel([...previous, userMessage]);
-  const tools = createReadTools({ db, store });
+  const tools = createAssistantTools({
+    db,
+    store,
+    conversationId: conversation.id,
+  });
 
   let validated: UIMessage[];
   try {

@@ -17,6 +17,12 @@ export const TOOL_PROGRESS: Record<string, string> = {
   getSlowProducts: "Checking sales…",
   searchOrders: "Checking orders…",
   getRecentChanges: "Checking recent changes…",
+  proposeDiscount: "Preparing a change…",
+  proposePriceChange: "Preparing a change…",
+  proposeStockChange: "Preparing a change…",
+  proposeStatusChange: "Preparing a change…",
+  proposeDescription: "Preparing a change…",
+  proposeUndo: "Preparing a change…",
 };
 
 export const EXAMPLE_QUESTIONS = [
