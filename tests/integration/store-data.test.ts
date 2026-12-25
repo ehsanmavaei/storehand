@@ -5,7 +5,7 @@ import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { lastNDaysRange } from "@/lib/dates";
 import { discounts, orderItems, orders, products, stores, variants } from "@/server/db/schema";
 import { getOrder, getSalesSummary, searchOrders } from "@/server/services/orders";
-import { getProduct, searchProducts } from "@/server/services/products";
+import { getProduct, listProducts, searchProducts } from "@/server/services/products";
 import { closeTestDb, getTestDb, resetTestDatabase } from "./helpers";
 
 const now = new Date("2026-12-25T16:00:00.000Z");
@@ -248,6 +248,9 @@ describe("store data services", () => {
 
     const visible = await getProduct(db, storeB.id, productB.id, now);
     expect(visible?.name).toBe("Secret Coat");
+
+    const listed = await listProducts(db, storeA.id, { page: 1, pageSize: 12 });
+    expect(listed.total).toBe(0);
   });
 
   it("rejects overlapping active discounts and negative stock in the database", async () => {

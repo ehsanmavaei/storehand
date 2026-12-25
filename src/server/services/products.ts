@@ -277,6 +277,122 @@ export async function getLowStock(
     .limit(50);
 }
 
+export const listProductsInputSchema = z.object({
+  query: z.string().trim().max(120).optional(),
+  category: z.string().trim().max(80).optional(),
+  status: productStatusSchema.optional(),
+  sort: z.enum(["name", "price", "stock", "status"]).default("name"),
+  page: z.number().int().min(1).default(1),
+  pageSize: z.number().int().min(1).max(50).default(12),
+});
+
+export type ListProductsInput = z.input<typeof listProductsInputSchema>;
+
+export type ProductListItem = {
+  id: string;
+  name: string;
+  category: string;
+  status: "draft" | "active" | "archived";
+  imageUrl: string | null;
+  priceMinor: number;
+  salePriceMinor: number;
+  totalStock: number;
+  lowStock: boolean;
+};
+
+export type ProductListResult = {
+  items: ProductListItem[];
+  total: number;
+  page: number;
+  pageSize: number;
+  pageCount: number;
+};
+
+export async function listProductCategories(
+  db: Database,
+  storeId: string,
+): Promise<string[]> {
+  const rows = await db
+    .selectDistinct({ category: products.category })
+    .from(products)
+    .where(eq(products.storeId, storeId))
+    .orderBy(asc(products.category));
+
+  return rows.map((row) => row.category);
+}
+
+export async function listProducts(
+  db: Database,
+  storeId: string,
+  rawInput: ListProductsInput = {},
+  lowStockLimit = 5,
+  now = new Date(),
+): Promise<ProductListResult> {
+  const input = listProductsInputSchema.parse(rawInput);
+  const matched = await searchProducts(
+    db,
+    storeId,
+    {
+      query: input.query,
+      category: input.category,
+      status: input.status,
+      limit: 50,
+    },
+    now,
+  );
+
+  const items = matched
+    .map((product) => {
+      const prices = product.variants.map((variant) => variant.priceMinor);
+      const salePrices = product.variants.map((variant) => variant.salePriceMinor);
+      const totalStock = product.variants.reduce(
+        (sum, variant) => sum + variant.stock,
+        0,
+      );
+      const priceMinor = prices.length > 0 ? Math.min(...prices) : 0;
+      const salePrice = salePrices.length > 0 ? Math.min(...salePrices) : 0;
+
+      return {
+        id: product.id,
+        name: product.name,
+        category: product.category,
+        status: product.status,
+        imageUrl: product.imageUrl,
+        priceMinor,
+        salePriceMinor: salePrice,
+        totalStock,
+        lowStock: product.variants.some(
+          (variant) => variant.stock <= lowStockLimit,
+        ),
+      };
+    })
+    .sort((left, right) => {
+      if (input.sort === "price") {
+        return left.salePriceMinor - right.salePriceMinor || left.name.localeCompare(right.name);
+      }
+      if (input.sort === "stock") {
+        return left.totalStock - right.totalStock || left.name.localeCompare(right.name);
+      }
+      if (input.sort === "status") {
+        return left.status.localeCompare(right.status) || left.name.localeCompare(right.name);
+      }
+      return left.name.localeCompare(right.name);
+    });
+
+  const total = items.length;
+  const pageCount = Math.max(1, Math.ceil(total / input.pageSize));
+  const page = Math.min(input.page, pageCount);
+  const start = (page - 1) * input.pageSize;
+
+  return {
+    items: items.slice(start, start + input.pageSize),
+    total,
+    page,
+    pageSize: input.pageSize,
+    pageCount,
+  };
+}
+
 export async function getProductRecentSales(
   db: Database,
   storeId: string,

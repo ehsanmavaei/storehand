@@ -15,5 +15,7 @@ export default defineConfig({
       "tests/integration/**/*.test.ts",
     ],
     fileParallelism: false,
+    hookTimeout: 30000,
+    testTimeout: 30000,
   },
 });

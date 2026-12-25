@@ -257,6 +257,112 @@ export async function searchOrders(
   }));
 }
 
+export const listOrdersInputSchema = searchOrdersInputSchema.extend({
+  page: z.number().int().min(1).default(1),
+  pageSize: z.number().int().min(1).max(50).default(12),
+});
+
+export type ListOrdersInput = z.input<typeof listOrdersInputSchema>;
+
+export type OrderListResult = {
+  items: OrderView[];
+  total: number;
+  page: number;
+  pageSize: number;
+  pageCount: number;
+};
+
+export async function listOrders(
+  db: Database,
+  storeId: string,
+  rawInput: ListOrdersInput = {},
+): Promise<OrderListResult> {
+  const input = listOrdersInputSchema.parse(rawInput);
+  const filters = [eq(orders.storeId, storeId)];
+
+  if (input.query) {
+    const pattern = `%${input.query}%`;
+    filters.push(
+      sql`(${ilike(orders.number, pattern)} OR ${ilike(orders.customerName, pattern)})`,
+    );
+  }
+  if (input.status) {
+    filters.push(eq(orders.status, input.status));
+  }
+  if (input.start) {
+    filters.push(gte(orders.placedAt, input.start));
+  }
+  if (input.end) {
+    filters.push(sql`${orders.placedAt} < ${input.end}`);
+  }
+
+  const where = and(...filters);
+  const [countRow] = await db
+    .select({ total: sql<number>`count(*)` })
+    .from(orders)
+    .where(where);
+
+  const total = Number(countRow?.total ?? 0);
+  const pageCount = Math.max(1, Math.ceil(total / input.pageSize));
+  const page = Math.min(input.page, pageCount);
+  const offset = (page - 1) * input.pageSize;
+
+  const matchedOrders = await db
+    .select()
+    .from(orders)
+    .where(where)
+    .orderBy(desc(orders.placedAt))
+    .limit(input.pageSize)
+    .offset(offset);
+
+  if (matchedOrders.length === 0) {
+    return {
+      items: [],
+      total,
+      page,
+      pageSize: input.pageSize,
+      pageCount,
+    };
+  }
+
+  const items = await db
+    .select()
+    .from(orderItems)
+    .where(
+      and(
+        eq(orderItems.storeId, storeId),
+        inArray(
+          orderItems.orderId,
+          matchedOrders.map((order) => order.id),
+        ),
+      ),
+    );
+
+  return {
+    items: matchedOrders.map((order) => ({
+      id: order.id,
+      number: order.number,
+      customerName: order.customerName,
+      status: order.status,
+      totalMinor: order.totalMinor,
+      placedAt: order.placedAt,
+      items: items
+        .filter((item) => item.orderId === order.id)
+        .map((item) => ({
+          id: item.id,
+          variantId: item.variantId,
+          productName: item.productName,
+          quantity: item.quantity,
+          unitPriceMinor: item.unitPriceMinor,
+        })),
+    })),
+    total,
+    page,
+    pageSize: input.pageSize,
+    pageCount,
+  };
+}
+
 export async function getOrder(
   db: Database,
   storeId: string,

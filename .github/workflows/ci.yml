@@ -67,6 +67,9 @@ jobs:
       - name: Tests
         run: pnpm test
 
+      - name: Migrate and seed the app database
+        run: pnpm db:migrate && pnpm db:seed
+
       - name: Build
         run: pnpm build
 
