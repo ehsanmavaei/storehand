@@ -1,0 +1,116 @@
+# StoreHand
+
+StoreHand lets an online store owner manage the store by typing normal sentences. The assistant answers from real store data and prepares changes. It cannot change anything itself. The owner sees exactly what would change and presses Approve.
+
+Live demo: not deployed yet.
+
+## What it does
+
+- Answers questions such as which products are almost sold out, using tables from the database.
+- Prepares changes such as a discount, with old and new prices, and waits for approval.
+- Records approved changes so they can be reviewed and, when it is safe, undone.
+
+This repository is at Phase 0: the app foundation. The demo, accounts, assistant and approval flow come in later phases.
+
+## How approval keeps the store safe
+
+The AI has no way to write to store data. A proposal tool can only save a pending preview. Approval happens only when a person presses Approve, and the server applies the change in one database transaction.
+
+## Simple diagram
+
+```text
+Owner types a question
+        |
+        v
+   StoreHand app  --->  PostgreSQL (store data)
+        |
+        +--> AI reads data and may prepare a proposal
+        |
+        v
+Owner reviews the preview and presses Approve or Reject
+        |
+        v
+Server applies the change only after approval
+```
+
+## Tools used
+
+- Next.js, React, TypeScript
+- Tailwind CSS and shadcn/ui
+- PostgreSQL
+- Vitest and Playwright
+- GitHub Actions
+- Cloudflare Workers AI for the later demo
+- Vercel for later hosting
+
+## How to run it
+
+You need Node.js 22 and pnpm. Neon is the default database. Docker is optional.
+
+1. Clone the repository and open the project folder.
+2. Copy `.env.example` to `.env.local`.
+3. Fill every value in `.env.local`. Keep this file private. Never commit it.
+   - Set `DATABASE_URL` to the Neon pooled connection string. The app uses this address.
+   - Set `DATABASE_URL_DIRECT` to the Neon direct connection string. Migrations use this address.
+   - Docker is optional. If you prefer local PostgreSQL, start Docker, run `pnpm db:up`, and use the local addresses from `docker-compose.yml`.
+   - Use long random strings for `BETTER_AUTH_SECRET`, `KEY_ENCRYPTION_SECRET` and `RATE_LIMIT_SECRET`.
+   - Set `BETTER_AUTH_URL=http://localhost:3000`.
+   - Add your Cloudflare account ID and a Workers AI token.
+4. Install packages and start the app:
+
+```bash
+pnpm install
+pnpm dev
+```
+
+5. Open [http://localhost:3000](http://localhost:3000).
+
+If a required environment value is missing, the app stops at startup and names the missing variables.
+
+To check that the chosen AI model can stream text and call a tool:
+
+```bash
+pnpm ai:check
+```
+
+## How to test it
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm exec playwright install chromium
+pnpm test:e2e
+```
+
+On this Windows machine, Playwright's browser download may be blocked. Local browser tests then use Microsoft Edge. GitHub Actions still installs Chromium.
+
+
+GitHub Actions runs lint, type check, unit tests, build and the browser smoke test.
+
+## AI test results
+
+No AI quality test set has been run yet. That work belongs to Phase 7.
+
+## Known limits
+
+- Phase 0 does not include the database schema, demo, accounts or assistant.
+- Neon is the default database. Docker is optional and only needed for the local PostgreSQL containers in `docker-compose.yml`.
+- The live site is not deployed yet.
+
+## Future ideas
+
+These are out of scope for version 1:
+
+- Payments
+- A customer-facing shop
+- Teams and roles
+- Live Shopify or WooCommerce connections
+- Email sending
+- Voice
+- Languages other than English
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: storehand
+          POSTGRES_PASSWORD: storehand
+          POSTGRES_DB: storehand
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U storehand -d storehand"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://storehand:storehand@localhost:5432/storehand
+      DATABASE_URL_DIRECT: postgresql://storehand:storehand@localhost:5432/storehand
+      BETTER_AUTH_SECRET: ci-better-auth-secret-value-32chars
+      BETTER_AUTH_URL: http://localhost:3000
+      KEY_ENCRYPTION_SECRET: ci-key-encryption-secret-value-32c
+      RATE_LIMIT_SECRET: ci-rate-limit-secret-value-32chars
+      CLOUDFLARE_ACCOUNT_ID: ci-account
+      CLOUDFLARE_AI_TOKEN: ci-token
+      DEMO_AI_MODEL: "@cf/google/gemma-4-26b-a4b-it"
+      DEMO_VISITOR_DAILY_LIMIT: "10"
+      DEMO_TOTAL_DAILY_LIMIT: "80"
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.4.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Type check
+        run: pnpm typecheck
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Browser tests
+        run: pnpm test:e2e
