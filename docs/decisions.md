@@ -15,3 +15,11 @@ A public demo must not mix one visitor's edits with another's. Each demo visitor
 ## Why this AI model was chosen
 
 The demo uses `@cf/google/gemma-4-26b-a4b-it` on Cloudflare Workers AI, through the OpenAI-compatible endpoint and `@ai-sdk/openai-compatible`. On 25 December 2026, `pnpm ai:check` confirmed that this model can stream text and return a valid tool call, so it stays the default.
+
+## Why tests use a separate database
+
+Development data lives in the main Neon database. Automated tests truncate tables. Those tests run only against `storehand_test`, and they refuse to start if the test address points at any other database name.
+
+## Sample store images
+
+Northline product images are original illustrated SVG placeholders in `public/sample`. They were created for this project and use the MIT licence.

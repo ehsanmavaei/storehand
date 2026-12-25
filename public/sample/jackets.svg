@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Illustrated jacket">
+  <rect width="320" height="240" fill="#F4F1EA"/>
+  <path d="M96 58h128l18 28-22 12v86H100V98L78 86z" fill="#1F6B4F"/>
+  <path d="M160 58v126" stroke="#FAFAF7" stroke-width="6"/>
+  <circle cx="160" cy="108" r="5" fill="#FAFAF7"/>
+  <circle cx="160" cy="132" r="5" fill="#FAFAF7"/>
+  <circle cx="160" cy="156" r="5" fill="#FAFAF7"/>
+</svg>

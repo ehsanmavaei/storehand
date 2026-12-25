@@ -2,13 +2,15 @@
 
 StoreHand is one Next.js app. The browser talks to the app. The app talks to PostgreSQL and, later, to an AI provider.
 
-Phase 0 only sets up the foundation:
+Phase 0 set up the foundation. Phase 1 adds:
 
-- Next.js App Router with TypeScript
-- Design variables for light and dark themes
-- Environment validation at server startup
-- Neon PostgreSQL as the default database, with optional Docker Compose for local PostgreSQL
-- Lint, type check, unit tests, browser tests and GitHub Actions
-- A script that checks Cloudflare Workers AI streaming and tool calls
+- PostgreSQL tables for stores, products, variants, discounts, orders and later assistant records
+- Drizzle migrations, applied with the direct database address
+- Money and date helpers
+- Product and order services that always filter by `store_id`
+- A Northline sample store with a fixed random seed
+- A separate `storehand_test` database so automated tests never erase development data
 
-Later phases add the database schema, demo stores, the assistant, and approval. The AI will be able to read store data and prepare changes. It will not be able to apply a change. A person must press Approve.
+The app uses the pooled `DATABASE_URL`. Sale prices are calculated when data is read, so a discount ends on time without a scheduled job.
+
+Later phases add demo stores, the assistant, and approval. The AI will be able to read store data and prepare changes. It will not be able to apply a change. A person must press Approve.

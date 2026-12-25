@@ -16,6 +16,11 @@
     "test:e2e": "playwright test",
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:migrate:test": "tsx scripts/migrate.ts --test",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:setup-test": "tsx scripts/setup-test-db.ts",
     "ai:check": "tsx scripts/check-ai-model.ts"
   },
   "dependencies": {
@@ -24,6 +29,7 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
     "lucide-react": "^1.96.0",
     "next": "16.5.3",
     "pg": "^8.23.1",
@@ -44,6 +50,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.4.0",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "jsdom": "^31.3.0",

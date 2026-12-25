@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Illustrated knitwear">
+  <rect width="320" height="240" fill="#F4F1EA"/>
+  <path d="M104 70h112l22 26-18 12v80H100v-80L82 96z" fill="#9A5B00"/>
+  <path d="M128 70c10 16 54 16 64 0" fill="#F4F1EA"/>
+  <path d="M118 118h84M118 138h84M118 158h84" stroke="#FAFAF7" stroke-width="4"/>
+</svg>

@@ -10,7 +10,7 @@ Live demo: not deployed yet.
 - Prepares changes such as a discount, with old and new prices, and waits for approval.
 - Records approved changes so they can be reviewed and, when it is safe, undone.
 
-This repository is at Phase 0: the app foundation. The demo, accounts, assistant and approval flow come in later phases.
+This repository is at Phase 1: the database schema and the Northline sample store. The demo, accounts, assistant and approval flow come in later phases.
 
 ## How approval keeps the store safe
 
@@ -52,15 +52,25 @@ You need Node.js 22 and pnpm. Neon is the default database. Docker is optional.
 3. Fill every value in `.env.local`. Keep this file private. Never commit it.
    - Set `DATABASE_URL` to the Neon pooled connection string. The app uses this address.
    - Set `DATABASE_URL_DIRECT` to the Neon direct connection string. Migrations use this address.
+   - Create a second database named `storehand_test` on the same server. Put its address in `TEST_DATABASE_URL`. Automated tests use only this database.
    - Docker is optional. If you prefer local PostgreSQL, start Docker, run `pnpm db:up`, and use the local addresses from `docker-compose.yml`.
    - Use long random strings for `BETTER_AUTH_SECRET`, `KEY_ENCRYPTION_SECRET` and `RATE_LIMIT_SECRET`.
    - Set `BETTER_AUTH_URL=http://localhost:3000`.
    - Add your Cloudflare account ID and a Workers AI token.
-4. Install packages and start the app:
+4. Install packages, create the tables, load the sample store, and start the app:
 
 ```bash
 pnpm install
+pnpm db:migrate
+pnpm db:seed
 pnpm dev
+```
+
+To prepare the separate test database:
+
+```bash
+pnpm db:setup-test
+pnpm db:migrate:test
 ```
 
 5. Open [http://localhost:3000](http://localhost:3000).
@@ -87,7 +97,7 @@ pnpm test:e2e
 On this Windows machine, Playwright's browser download may be blocked. Local browser tests then use Microsoft Edge. GitHub Actions still installs Chromium.
 
 
-GitHub Actions runs lint, type check, unit tests, build and the browser smoke test.
+GitHub Actions runs lint, type check, tests, build and the browser smoke test.
 
 ## AI test results
 
@@ -95,7 +105,8 @@ No AI quality test set has been run yet. That work belongs to Phase 7.
 
 ## Known limits
 
-- Phase 0 does not include the database schema, demo, accounts or assistant.
+- Phase 1 includes the database and sample store. The demo, accounts and assistant come later.
+- Better Auth tables are not created yet. They belong to Phase 3.
 - Neon is the default database. Docker is optional and only needed for the local PostgreSQL containers in `docker-compose.yml`.
 - The live site is not deployed yet.
 

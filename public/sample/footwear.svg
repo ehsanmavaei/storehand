@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Illustrated shoe">
+  <rect width="320" height="240" fill="#F4F1EA"/>
+  <path d="M70 138c28-8 48-40 86-40 22 0 34 16 58 22 28 8 46 10 52 28H70z" fill="#1F6B4F"/>
+  <path d="M70 148h196v16H70z" fill="#1C1F1D"/>
+</svg>
