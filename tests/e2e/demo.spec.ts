@@ -10,7 +10,7 @@ test("two browsers get separate demo stores", async ({ browser }) => {
 
   await firstPage.goto("/");
   await firstPage.getByRole("button", { name: "Try the demo" }).click();
-  await expect(firstPage).toHaveURL(/\/app\/products/, { timeout: 20000 });
+  await expect(firstPage).toHaveURL(/\/app\/?$/, { timeout: 20000 });
   await expect(
     firstPage
       .getByText(
@@ -21,7 +21,7 @@ test("two browsers get separate demo stores", async ({ browser }) => {
 
   await secondPage.goto("/");
   await secondPage.getByRole("button", { name: "Try the demo" }).click();
-  await expect(secondPage).toHaveURL(/\/app\/products/, { timeout: 20000 });
+  await expect(secondPage).toHaveURL(/\/app\/?$/, { timeout: 20000 });
 
   const firstCookie = (await first.cookies()).find(
     (cookie) => cookie.name === "storehand_demo",
@@ -47,7 +47,8 @@ test("another store's product link returns 404", async ({ browser }) => {
 
   await firstPage.goto("/");
   await firstPage.getByRole("button", { name: "Try the demo" }).click();
-  await expect(firstPage).toHaveURL(/\/app\/products/, { timeout: 20000 });
+  await expect(firstPage).toHaveURL(/\/app\/?$/, { timeout: 20000 });
+  await firstPage.goto("/app/products");
   const productLink = firstPage.locator("a[href*='product=']").first();
   const href = await productLink.getAttribute("href");
   const productId = href
@@ -57,7 +58,7 @@ test("another store's product link returns 404", async ({ browser }) => {
 
   await secondPage.goto("/");
   await secondPage.getByRole("button", { name: "Try the demo" }).click();
-  await expect(secondPage).toHaveURL(/\/app\/products/, { timeout: 20000 });
+  await expect(secondPage).toHaveURL(/\/app\/?$/, { timeout: 20000 });
 
   const response = await secondPage.goto(`/app/products?product=${productId}`);
   expect(response?.status()).toBe(404);
@@ -80,7 +81,7 @@ test("an account can sign up, create a store, sign out and sign in", async ({
 
   await page.getByLabel("Store name").fill("Owner store");
   await page.getByRole("button", { name: "Create store" }).click();
-  await expect(page).toHaveURL(/\/app\/products/, { timeout: 20000 });
+  await expect(page).toHaveURL(/\/app\/?$/, { timeout: 20000 });
   await expect(page.getByText("Owner store").first()).toBeVisible();
 
   await page.getByRole("button", { name: "Sign out" }).click();
@@ -90,6 +91,6 @@ test("an account can sign up, create a store, sign out and sign in", async ({
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill("correct-horse");
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page).toHaveURL(/\/app\/products/, { timeout: 20000 });
+  await expect(page).toHaveURL(/\/app\/?$/, { timeout: 20000 });
   await expect(page.getByText("Owner store").first()).toBeVisible();
 });

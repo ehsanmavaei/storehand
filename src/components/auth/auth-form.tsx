@@ -39,7 +39,7 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
       return;
     }
 
-    router.push(mode === "sign-up" ? "/new-store" : "/app/products");
+    router.push(mode === "sign-up" ? "/new-store" : "/app");
     router.refresh();
   }
 

@@ -12,6 +12,10 @@ A preview is a snapshot. If a product changes after the preview was made, applyi
 
 A public demo must not mix one visitor's edits with another's. Each demo visitor gets a private copy that expires after 24 hours. The browser keeps only an HTTP-only cookie. The database stores a hash of that token, not the token itself. Demo creation is limited with a keyed hash of the IP address, so the raw address is never stored.
 
+## Why demo usage is counted in one transaction
+
+Two visitors can send a message at the same moment. The daily demo limits are checked and increased together in PostgreSQL, with the usage rows locked, so simultaneous requests cannot pass 10 messages per visitor or 80 messages in total.
+
 ## Why this AI model was chosen
 
 The demo uses `@cf/google/gemma-4-26b-a4b-it` on Cloudflare Workers AI, through the OpenAI-compatible endpoint and `@ai-sdk/openai-compatible`. On 25 December 2026, `pnpm ai:check` confirmed that this model can stream text and return a valid tool call, so it stays the default.

@@ -6,6 +6,7 @@ import { signOutAction } from "@/server/auth/actions";
 import { ThemeToggle } from "./theme-toggle";
 
 const links = [
+  { href: "/app", label: "Assistant" },
   { href: "/app/products", label: "Products" },
   { href: "/app/orders", label: "Orders" },
 ];
@@ -59,7 +60,10 @@ export function AppNav({
         </div>
         <nav aria-label="Main" className="flex flex-1 flex-col gap-1 p-3">
           {links.map((link) => {
-            const active = pathname === link.href;
+            const active =
+              link.href === "/app"
+                ? pathname === "/app"
+                : pathname === link.href || pathname.startsWith(`${link.href}/`);
             return (
               <Link
                 key={link.href}
@@ -82,9 +86,12 @@ export function AppNav({
         aria-label="Main"
         className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-surface md:hidden"
       >
-        <div className="grid grid-cols-2">
+        <div className="grid grid-cols-3">
           {links.map((link) => {
-            const active = pathname === link.href;
+            const active =
+              link.href === "/app"
+                ? pathname === "/app"
+                : pathname === link.href || pathname.startsWith(`${link.href}/`);
             return (
               <Link
                 key={link.href}

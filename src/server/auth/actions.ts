@@ -31,5 +31,5 @@ export async function createStoreAction(formData: FormData) {
     });
   }
 
-  redirect("/app/products");
+  redirect("/app");
 }

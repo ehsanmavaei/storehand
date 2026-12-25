@@ -10,7 +10,7 @@ Live demo: not deployed yet.
 - Prepares changes such as a discount, with old and new prices, and waits for approval.
 - Records approved changes so they can be reviewed and, when it is safe, undone.
 
-This repository is at Phase 3: private demo stores, accounts, and store creation. The assistant and approval flow come in later phases.
+This repository is at Phase 4: the assistant can read store data and answer with tables and small charts. Approval of changes comes later.
 
 ## How approval keeps the store safe
 
@@ -74,7 +74,7 @@ pnpm db:migrate:test
 ```
 
 5. Open [http://localhost:3000](http://localhost:3000).
-6. Press **Try the demo** to open a private copy of the Northline sample store, or create an account and then create a store.
+6. Press **Try the demo** to open a private copy of the Northline sample store, or create an account and then create a store. The demo opens on the Assistant page. A real store without its own AI key can still use Products and Orders.
 
 If a required environment value is missing, the app stops at startup and names the missing variables.
 
@@ -106,9 +106,10 @@ No AI quality test set has been run yet. That work belongs to Phase 7.
 
 ## Known limits
 
-- Phase 3 includes private demo stores, sign-up, sign-in, sign-out and store creation. The assistant comes later.
-- A new account store starts empty. CSV import comes in Phase 6.
+- Phase 4 includes the reading assistant. It cannot change the store yet.
+- A new account store starts empty. CSV import and the owner's own AI key come in Phase 6.
 - Demo stores expire after 24 hours. Each visitor can start 20 demo stores a day.
+- Demo assistant answers use Cloudflare Workers AI, with 10 messages per visitor and 80 messages in total each day. When that limit is reached, the rest of the demo still works and a recorded example is shown.
 - Neon is the default database. Docker is optional and only needed for the local PostgreSQL containers in `docker-compose.yml`.
 - The live site is not deployed yet.
 

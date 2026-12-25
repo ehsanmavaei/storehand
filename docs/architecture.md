@@ -17,4 +17,6 @@ Phase 2 adds the app layout, Products page and Orders page.
 
 Phase 3 adds one-click private demo stores, Better Auth email and password accounts, and store creation. The server finds the current store from the signed-in user or the demo cookie. The browser never sends a store ID. Another store's product or order returns 404.
 
-Later phases add the assistant and approval. The AI will be able to read store data and prepare changes. It will not be able to apply a change. A person must press Approve.
+Phase 4 adds the Assistant page, saved conversations, streaming answers, and eight read-only tools. The server passes the current store into those tools. Demo answers use Cloudflare Workers AI. Daily demo usage is counted in PostgreSQL. A real store without its own key is asked for a key and never uses the demo key.
+
+Later phases add approval. The AI will be able to prepare changes. It will not be able to apply a change. A person must press Approve.

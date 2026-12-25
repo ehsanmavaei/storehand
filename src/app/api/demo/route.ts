@@ -29,7 +29,7 @@ export async function POST(request: Request) {
       existingToken: existingToken ? decodeURIComponent(existingToken) : null,
     });
 
-    const response = NextResponse.redirect(new URL("/app/products", request.url), 303);
+    const response = NextResponse.redirect(new URL("/app", request.url), 303);
     response.cookies.set({
       name: DEMO_COOKIE_NAME,
       value: result.token,

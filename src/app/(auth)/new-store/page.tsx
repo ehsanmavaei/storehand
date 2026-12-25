@@ -21,7 +21,7 @@ async function NewStoreContent() {
 
   const existing = await getStoreForOwner(getDb(), session.user.id);
   if (existing) {
-    redirect("/app/products");
+    redirect("/app");
   }
 
   return (

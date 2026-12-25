@@ -8,5 +8,5 @@ export default function AppError({
   error: Error & { digest?: string };
   retry: () => void;
 }) {
-  return <PageError title="The store could not be loaded" retry={retry} />;
+  return <PageError title="The assistant could not be loaded" retry={retry} />;
 }
