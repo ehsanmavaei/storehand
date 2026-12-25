@@ -10,7 +10,7 @@ A preview is a snapshot. If a product changes after the preview was made, applyi
 
 ## Why demo stores are separate
 
-A public demo must not mix one visitor's edits with another's. Each demo visitor gets a private copy that expires.
+A public demo must not mix one visitor's edits with another's. Each demo visitor gets a private copy that expires after 24 hours. The browser keeps only an HTTP-only cookie. The database stores a hash of that token, not the token itself. Demo creation is limited with a keyed hash of the IP address, so the raw address is never stored.
 
 ## Why this AI model was chosen
 

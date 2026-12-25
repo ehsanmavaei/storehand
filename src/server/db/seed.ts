@@ -1,4 +1,5 @@
-import { eq } from "drizzle-orm";
+import { randomUUID } from "node:crypto";
+import { and, eq, isNull } from "drizzle-orm";
 import { addZonedDays, startOfZonedDay } from "@/lib/dates";
 import type { Database } from "./client";
 import {
@@ -42,7 +43,13 @@ export async function seedNorthlineStore(
   const existing = await db
     .select({ id: stores.id })
     .from(stores)
-    .where(eq(stores.name, SAMPLE_STORE_NAME));
+    .where(
+      and(
+        eq(stores.name, SAMPLE_STORE_NAME),
+        eq(stores.isDemo, false),
+        isNull(stores.ownerId),
+      ),
+    );
 
   for (const store of existing) {
     await db.delete(stores).where(eq(stores.id, store.id));
@@ -63,7 +70,6 @@ export async function seedNorthlineStore(
     throw new Error("Could not create the sample store.");
   }
 
-  let variantCount = 0;
   const sellable: Array<{
     productId: string;
     productName: string;
@@ -72,20 +78,31 @@ export async function seedNorthlineStore(
     salesWeight: number;
   }> = [];
 
-  for (const item of NORTHLINE_CATALOG) {
-    const [product] = await db
-      .insert(products)
-      .values({
-        storeId: store.id,
-        name: item.name,
-        description: item.description,
-        category: item.category,
-        status: item.status,
-        imageUrl: imageFor(item.category),
-        imageSource: SAMPLE_IMAGE_SOURCE,
-      })
-      .returning();
+  const productRows = NORTHLINE_CATALOG.map((item) => ({
+    id: randomUUID(),
+    storeId: store.id,
+    name: item.name,
+    description: item.description,
+    category: item.category,
+    status: item.status,
+    imageUrl: imageFor(item.category),
+    imageSource: SAMPLE_IMAGE_SOURCE,
+  }));
 
+  await db.insert(products).values(productRows);
+
+  const variantRows: Array<{
+    id: string;
+    storeId: string;
+    productId: string;
+    sku: string;
+    title: string;
+    priceMinor: number;
+    stock: number;
+  }> = [];
+
+  for (const [index, item] of NORTHLINE_CATALOG.entries()) {
+    const product = productRows[index];
     if (!product) {
       throw new Error(`Could not create product ${item.name}.`);
     }
@@ -95,23 +112,16 @@ export async function seedNorthlineStore(
         const stock = item.lowStock
           ? randomInt(rng, 0, 3)
           : randomInt(rng, 8, 40);
-        const [variant] = await db
-          .insert(variants)
-          .values({
-            storeId: store.id,
-            productId: product.id,
-            sku: skuFor(item.name, colour, size),
-            title: `${colour} / ${size}`,
-            priceMinor: item.basePriceMinor,
-            stock,
-          })
-          .returning();
-
-        if (!variant) {
-          throw new Error(`Could not create a variant for ${item.name}.`);
-        }
-
-        variantCount += 1;
+        const variant = {
+          id: randomUUID(),
+          storeId: store.id,
+          productId: product.id,
+          sku: skuFor(item.name, colour, size),
+          title: `${colour} / ${size}`,
+          priceMinor: item.basePriceMinor,
+          stock,
+        };
+        variantRows.push(variant);
 
         if (item.status === "active" && item.salesWeight > 0) {
           sellable.push({
@@ -125,6 +135,12 @@ export async function seedNorthlineStore(
       }
     }
   }
+
+  if (variantRows.length > 0) {
+    await db.insert(variants).values(variantRows);
+  }
+
+  const variantCount = variantRows.length;
 
   const jacket = await db
     .select()
@@ -148,6 +164,24 @@ export async function seedNorthlineStore(
   );
 
   const orderCount = 150;
+  const orderRows: Array<{
+    id: string;
+    storeId: string;
+    number: string;
+    customerName: string;
+    status: "paid" | "fulfilled" | "cancelled" | "refunded";
+    totalMinor: number;
+    placedAt: Date;
+  }> = [];
+  const orderItemRows: Array<{
+    storeId: string;
+    orderId: string;
+    variantId: string;
+    productName: string;
+    quantity: number;
+    unitPriceMinor: number;
+  }> = [];
+
   for (let index = 0; index < orderCount; index += 1) {
     const daysAgo = randomInt(rng, 0, 89);
     const placedAt = addZonedDays(
@@ -189,26 +223,21 @@ export async function seedNorthlineStore(
             ? "fulfilled"
             : "paid";
 
-    const [order] = await db
-      .insert(orders)
-      .values({
-        storeId: store.id,
-        number: `NL-${String(index + 1).padStart(4, "0")}`,
-        customerName: pick(rng, CUSTOMER_NAMES),
-        status,
-        totalMinor,
-        placedAt,
-      })
-      .returning();
+    const orderId = randomUUID();
+    orderRows.push({
+      id: orderId,
+      storeId: store.id,
+      number: `NL-${String(index + 1).padStart(4, "0")}`,
+      customerName: pick(rng, CUSTOMER_NAMES),
+      status,
+      totalMinor,
+      placedAt,
+    });
 
-    if (!order) {
-      throw new Error("Could not create a sample order.");
-    }
-
-    await db.insert(orderItems).values(
-      lines.map((line) => ({
+    orderItemRows.push(
+      ...lines.map((line) => ({
         storeId: store.id,
-        orderId: order.id,
+        orderId,
         variantId: line.variantId,
         productName: line.productName,
         quantity: line.quantity,
@@ -216,6 +245,9 @@ export async function seedNorthlineStore(
       })),
     );
   }
+
+  await db.insert(orders).values(orderRows);
+  await db.insert(orderItems).values(orderItemRows);
 
   return {
     storeId: store.id,

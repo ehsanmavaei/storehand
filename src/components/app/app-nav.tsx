@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { signOutAction } from "@/server/auth/actions";
 import { ThemeToggle } from "./theme-toggle";
 
 const links = [
@@ -9,7 +10,15 @@ const links = [
   { href: "/app/orders", label: "Orders" },
 ];
 
-export function AppNav({ storeName }: { storeName: string }) {
+export function AppNav({
+  storeName,
+  isDemo,
+  signedIn,
+}: {
+  storeName: string;
+  isDemo: boolean;
+  signedIn: boolean;
+}) {
   const pathname = usePathname();
 
   return (
@@ -20,9 +29,32 @@ export function AppNav({ storeName }: { storeName: string }) {
             StoreHand
           </Link>
           <p className="mt-2 text-base font-semibold text-foreground">{storeName}</p>
-          <p className="text-sm text-secondary-text">Sample store</p>
-          <div className="mt-4">
+          {isDemo ? (
+            <p className="mt-2 text-sm text-secondary-text">
+              Demo store, your changes are private and deleted after 24 hours
+            </p>
+          ) : (
+            <p className="text-sm text-secondary-text">Your store</p>
+          )}
+          <div className="mt-4 flex flex-col gap-2">
             <ThemeToggle />
+            {signedIn ? (
+              <form action={signOutAction}>
+                <button
+                  type="submit"
+                  className="inline-flex h-11 min-h-11 items-center text-sm font-medium text-secondary-text hover:text-foreground"
+                >
+                  Sign out
+                </button>
+              </form>
+            ) : (
+              <Link
+                href="/"
+                className="inline-flex h-11 min-h-11 items-center text-sm font-medium text-secondary-text hover:text-foreground"
+              >
+                Leave demo
+              </Link>
+            )}
           </div>
         </div>
         <nav aria-label="Main" className="flex flex-1 flex-col gap-1 p-3">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { EmptyState } from "@/components/app/empty-state";
 import { OrderPanel } from "@/components/app/order-panel";
@@ -49,7 +50,7 @@ async function OrdersContent({ searchParams }: { searchParams: SearchParams }) {
   }
 
   const db = getDb();
-  const store = await getCurrentStore(db);
+  const store = await getCurrentStore();
   const range =
     params.period === "all"
       ? undefined
@@ -134,7 +135,7 @@ async function OrdersContent({ searchParams }: { searchParams: SearchParams }) {
             body={
               hasFilters
                 ? "Try a different search, or clear the filters to see every order in this store."
-                : "This store has no orders. Seed the sample store, then refresh the page."
+                : "This store has no orders yet. They will appear here after orders are added."
             }
             actionHref={hasFilters ? "/app/orders" : undefined}
             actionLabel={hasFilters ? "Clear filters" : undefined}
@@ -185,14 +186,7 @@ async function OrdersContent({ searchParams }: { searchParams: SearchParams }) {
         )}
       </div>
 
-      {params.order && !selectedOrder ? (
-        <EmptyState
-          title="That order is not in this store"
-          body="It may have been removed, or the link is incomplete. Close this message and choose an order from the list."
-          actionHref={ordersHref(params, { order: undefined })}
-          actionLabel="Back to orders"
-        />
-      ) : null}
+      {params.order && !selectedOrder ? notFound() : null}
 
       {selectedOrder ? (
         <OrderPanel

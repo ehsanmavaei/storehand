@@ -24,18 +24,23 @@ export async function resetTestDatabase(db: Database): Promise<void> {
   getTestDatabaseUrl();
   await db.execute(sql`
     TRUNCATE TABLE
+      account,
       activity,
       ai_keys,
       ai_usage,
       conversations,
+      demo_limits,
       discounts,
       messages,
       order_items,
       orders,
       products,
       proposals,
+      session,
       stores,
-      variants
+      "user",
+      variants,
+      verification
     RESTART IDENTITY CASCADE
   `);
 }

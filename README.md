@@ -10,7 +10,7 @@ Live demo: not deployed yet.
 - Prepares changes such as a discount, with old and new prices, and waits for approval.
 - Records approved changes so they can be reviewed and, when it is safe, undone.
 
-This repository is at Phase 2: the app layout, Products page and Orders page. The demo, accounts, assistant and approval flow come in later phases.
+This repository is at Phase 3: private demo stores, accounts, and store creation. The assistant and approval flow come in later phases.
 
 ## How approval keeps the store safe
 
@@ -74,7 +74,7 @@ pnpm db:migrate:test
 ```
 
 5. Open [http://localhost:3000](http://localhost:3000).
-6. Open [http://localhost:3000/app/products](http://localhost:3000/app/products) to browse the Northline sample store. Orders are at [http://localhost:3000/app/orders](http://localhost:3000/app/orders). Until sign-in is built, the app loads this sample store on the server.
+6. Press **Try the demo** to open a private copy of the Northline sample store, or create an account and then create a store.
 
 If a required environment value is missing, the app stops at startup and names the missing variables.
 
@@ -106,9 +106,9 @@ No AI quality test set has been run yet. That work belongs to Phase 7.
 
 ## Known limits
 
-- Phase 2 includes the Products and Orders pages. The demo, accounts and assistant come later.
-- Until Phase 3, the app always loads the Northline sample store. There is no sign-in yet.
-- Better Auth tables are not created yet. They belong to Phase 3.
+- Phase 3 includes private demo stores, sign-up, sign-in, sign-out and store creation. The assistant comes later.
+- A new account store starts empty. CSV import comes in Phase 6.
+- Demo stores expire after 24 hours. Each visitor can start 20 demo stores a day.
 - Neon is the default database. Docker is optional and only needed for the local PostgreSQL containers in `docker-compose.yml`.
 - The live site is not deployed yet.
 

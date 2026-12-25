@@ -102,11 +102,14 @@ export async function getProduct(
   productId: string,
   now = new Date(),
 ): Promise<ProductView | null> {
-  const parsedId = z.uuid().parse(productId);
+  const parsedId = z.uuid().safeParse(productId);
+  if (!parsedId.success) {
+    return null;
+  }
   const [product] = await db
     .select()
     .from(products)
-    .where(and(eq(products.storeId, storeId), eq(products.id, parsedId)))
+    .where(and(eq(products.storeId, storeId), eq(products.id, parsedId.data)))
     .limit(1);
 
   if (!product) {

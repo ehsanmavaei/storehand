@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { EmptyState } from "@/components/app/empty-state";
 import { PageSkeleton } from "@/components/app/page-skeleton";
@@ -57,7 +58,7 @@ async function ProductsContent({
   }
 
   const db = getDb();
-  const store = await getCurrentStore(db);
+  const store = await getCurrentStore();
   const [categories, result] = await Promise.all([
     listProductCategories(db, store.id),
     listProducts(
@@ -153,7 +154,7 @@ async function ProductsContent({
             body={
               hasFilters
                 ? "Try a different search, or clear the filters to see every product in this store."
-                : "This store has no products. Seed the sample store, then refresh the page."
+                : "This store has no products yet. They will appear here after you add them."
             }
             actionHref={hasFilters ? "/app/products" : undefined}
             actionLabel={hasFilters ? "Clear filters" : undefined}
@@ -231,14 +232,7 @@ async function ProductsContent({
         )}
       </div>
 
-      {params.product && !selectedProduct ? (
-        <EmptyState
-          title="That product is not in this store"
-          body="It may have been removed, or the link is incomplete. Close this message and choose a product from the list."
-          actionHref={productsHref(params, { product: undefined })}
-          actionLabel="Back to products"
-        />
-      ) : null}
+      {params.product && !selectedProduct ? notFound() : null}
 
       {selectedProduct ? (
         <ProductPanel

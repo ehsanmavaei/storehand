@@ -368,11 +368,14 @@ export async function getOrder(
   storeId: string,
   orderId: string,
 ): Promise<OrderView | null> {
-  const parsedId = z.uuid().parse(orderId);
+  const parsedId = z.uuid().safeParse(orderId);
+  if (!parsedId.success) {
+    return null;
+  }
   const [order] = await db
     .select()
     .from(orders)
-    .where(and(eq(orders.storeId, storeId), eq(orders.id, parsedId)))
+    .where(and(eq(orders.storeId, storeId), eq(orders.id, parsedId.data)))
     .limit(1);
 
   if (!order) {

@@ -13,6 +13,8 @@ Phase 0 set up the foundation. Phase 1 adds:
 
 The app uses the pooled `DATABASE_URL`. Sale prices are calculated when data is read, so a discount ends on time without a scheduled job.
 
-Phase 2 adds the app layout, Products page and Orders page. Until sign-in exists, the server loads the Northline sample store. The browser never sends a store ID.
+Phase 2 adds the app layout, Products page and Orders page.
 
-Later phases add demo stores, the assistant, and approval. The AI will be able to read store data and prepare changes. It will not be able to apply a change. A person must press Approve.
+Phase 3 adds one-click private demo stores, Better Auth email and password accounts, and store creation. The server finds the current store from the signed-in user or the demo cookie. The browser never sends a store ID. Another store's product or order returns 404.
+
+Later phases add the assistant and approval. The AI will be able to read store data and prepare changes. It will not be able to apply a change. A person must press Approve.
