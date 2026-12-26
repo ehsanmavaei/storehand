@@ -313,7 +313,10 @@ export function SettingsForms({
         {keyMessage ? <p className="mt-3 text-sm">{keyMessage}</p> : null}
       </section>
 
-      <section className="rounded-[10px] border border-border bg-surface p-4 shadow-[var(--shadow-soft)]">
+      <section
+        id="csv-import"
+        className="rounded-[10px] border border-border bg-surface p-4 shadow-[var(--shadow-soft)]"
+      >
         <h2 className="text-lg font-semibold">CSV import and export</h2>
         <p className="mt-2 text-sm text-secondary-text">
           Files can be at most 2 MB and 2,000 rows. Preview first. If any row has

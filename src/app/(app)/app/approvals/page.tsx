@@ -23,7 +23,8 @@ async function ApprovalsContent() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Approvals</h1>
         <p className="mt-1 text-base text-secondary-text">
-          Pending changes come first. Nothing is applied until you press Approve.
+          Check each preview here. The assistant never changes the store until
+          you press Approve.
         </p>
       </div>
 

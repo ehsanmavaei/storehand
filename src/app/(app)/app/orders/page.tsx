@@ -135,10 +135,14 @@ async function OrdersContent({ searchParams }: { searchParams: SearchParams }) {
             body={
               hasFilters
                 ? "Try a different search, or clear the filters to see every order in this store."
-                : "This store has no orders yet. They will appear here after orders are added."
+                : "Orders appear here after you import a CSV of orders in Settings."
             }
-            actionHref={hasFilters ? "/app/orders" : undefined}
-            actionLabel={hasFilters ? "Clear filters" : undefined}
+            actionHref={
+              hasFilters ? "/app/orders" : "/app/settings#csv-import"
+            }
+            actionLabel={
+              hasFilters ? "Clear filters" : "Import CSV in Settings"
+            }
           />
         ) : (
           <>

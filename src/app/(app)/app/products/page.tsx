@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { AddProductPanel } from "@/components/app/add-product-panel";
 import { EmptyState } from "@/components/app/empty-state";
 import { PageSkeleton } from "@/components/app/page-skeleton";
 import { Pagination } from "@/components/app/pagination";
@@ -20,6 +21,10 @@ import {
 } from "@/server/services/products";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+function firstValue(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
+}
 
 function productsHref(
   params: ReturnType<typeof parseProductListParams>,
@@ -80,16 +85,26 @@ async function ProductsContent({
     : null;
 
   const hasFilters = Boolean(params.q || params.category || params.status);
+  const addingProduct = firstValue(rawParams.add) === "1";
+  const closeAddHref = productsHref(params, { product: undefined });
 
   return (
     <div className="flex flex-col gap-5 lg:flex-row lg:items-start">
       <div className="min-w-0 flex-1 space-y-5">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Products</h1>
-          <p className="mt-1 text-base text-secondary-text">
-            Search, filter and open a product to see its variants, prices and
-            stock.
-          </p>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight">Products</h1>
+            <p className="mt-1 text-base text-secondary-text">
+              Search, filter and open a product to see its variants, prices and
+              stock.
+            </p>
+          </div>
+          <Link
+            href={productsHref(params, { add: 1, product: undefined })}
+            className="inline-flex h-11 min-h-11 items-center rounded-[10px] bg-primary px-4 text-sm font-medium text-primary-foreground"
+          >
+            Add product
+          </Link>
         </div>
 
         <form
@@ -154,10 +169,28 @@ async function ProductsContent({
             body={
               hasFilters
                 ? "Try a different search, or clear the filters to see every product in this store."
-                : "This store has no products yet. They will appear here after you add them."
+                : "Add one product here, or import a CSV of products in Settings."
             }
             actionHref={hasFilters ? "/app/products" : undefined}
             actionLabel={hasFilters ? "Clear filters" : undefined}
+            actions={
+              hasFilters ? undefined : (
+                <>
+                  <Link
+                    href="/app/products?add=1"
+                    className="inline-flex h-11 min-h-11 items-center rounded-[10px] bg-primary px-4 text-sm font-medium text-primary-foreground"
+                  >
+                    Add product
+                  </Link>
+                  <Link
+                    href="/app/settings#csv-import"
+                    className="inline-flex h-11 min-h-11 items-center rounded-[10px] border border-border px-4 text-sm font-medium"
+                  >
+                    Import CSV in Settings
+                  </Link>
+                </>
+              )
+            }
           />
         ) : (
           <>
@@ -234,7 +267,9 @@ async function ProductsContent({
 
       {params.product && !selectedProduct ? notFound() : null}
 
-      {selectedProduct ? (
+      {addingProduct ? (
+        <AddProductPanel currency={store.currency} closeHref={closeAddHref} />
+      ) : selectedProduct ? (
         <ProductPanel
           product={selectedProduct}
           currency={store.currency}

@@ -200,6 +200,10 @@ export function AssistantChat({
         <div className="border-b border-border px-4 py-3">
           <h1 className="text-xl font-semibold">Assistant</h1>
           <p className="mt-1 text-sm text-secondary-text">
+            The assistant only prepares a preview. Nothing changes until you
+            approve it.
+          </p>
+          <p className="mt-1 text-sm text-secondary-text">
             Questions and relevant store data are sent to {providerName}.
           </p>
         </div>

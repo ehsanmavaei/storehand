@@ -67,7 +67,8 @@ async function ActivityContent() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Activity</h1>
         <p className="mt-1 text-base text-secondary-text">
-          Approved changes, with the values before and after.
+          Approved changes, with the values before and after. Undo prepares a
+          reverse change, and it still needs your approval.
         </p>
       </div>
 

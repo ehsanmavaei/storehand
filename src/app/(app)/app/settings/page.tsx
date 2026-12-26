@@ -19,7 +19,7 @@ async function SettingsContent() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
         <p className="mt-1 text-base text-secondary-text">
-          Store details, your AI key, CSV import and export, and account deletion.
+          Add your AI key here, and import products or orders from CSV.
         </p>
       </div>
       <SettingsForms
