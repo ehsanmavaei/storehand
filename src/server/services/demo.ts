@@ -100,7 +100,9 @@ async function takeDemoCreationSlot(
     })
     .returning({ count: demoLimits.count });
 
-  if (!row || row.count > DEMO_CREATION_DAILY_LIMIT) {
+  const limit =
+    process.env.E2E_MOCK_AI === "1" ? 500 : DEMO_CREATION_DAILY_LIMIT;
+  if (!row || row.count > limit) {
     throw new DemoLimitError();
   }
 }

@@ -15,6 +15,21 @@ type RecordedExample = {
   messages: UIMessage[];
 };
 
+function friendlyChatError(message: string | undefined): string {
+  if (!message) {
+    return "The question could not be sent. Your text is still in the box.";
+  }
+  try {
+    const parsed = JSON.parse(message) as { error?: string };
+    if (parsed.error) {
+      return parsed.error;
+    }
+  } catch {
+    return message;
+  }
+  return message;
+}
+
 function progressFromMessages(messages: UIMessage[], status: string): string | null {
   if (status !== "submitted" && status !== "streaming") {
     return null;
@@ -175,11 +190,11 @@ export function AssistantChat({
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
+    <div className="grid gap-4 pb-16 md:pb-0 lg:grid-cols-[minmax(0,1fr)_22rem]">
       <section
-        className="flex min-h-[28rem] flex-col rounded-[10px] border border-border bg-surface shadow-[var(--shadow-soft)]"
+        className="flex min-h-[22rem] flex-col rounded-[10px] border border-border bg-surface shadow-[var(--shadow-soft)]"
         style={{
-          height: "calc(var(--assistant-viewport, 100dvh) - 11rem)",
+          height: "calc(var(--assistant-viewport, 100dvh) - 16rem)",
         }}
       >
         <div className="border-b border-border px-4 py-3">
@@ -241,10 +256,9 @@ export function AssistantChat({
             </p>
           ) : null}
 
-          {error ? (
+          {error && !limitExample ? (
             <p className="mt-4 text-sm text-danger">
-              {error.message ||
-                "The question could not be sent. Your text is still in the box."}
+              {friendlyChatError(error.message)}
             </p>
           ) : null}
         </div>

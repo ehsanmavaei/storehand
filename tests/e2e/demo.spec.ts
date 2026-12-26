@@ -52,7 +52,7 @@ test("another store's product link returns 404", async ({ browser }) => {
   const productLink = firstPage.locator("a[href*='product=']").first();
   const href = await productLink.getAttribute("href");
   const productId = href
-    ? new URL(href, "http://localhost:3000").searchParams.get("product")
+    ? new URL(href, "http://localhost:3001").searchParams.get("product")
     : null;
   expect(productId).toBeTruthy();
 

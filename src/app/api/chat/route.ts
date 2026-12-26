@@ -21,6 +21,7 @@ import {
   saveConversationMessages,
 } from "@/server/ai/conversations";
 import { ASSISTANT_LIMITS } from "@/server/ai/limits";
+import { createE2eMockModel } from "@/server/ai/e2e-mock";
 import { resolveAssistantAccess, resolveAssistantModel } from "@/server/ai/provider";
 import { recordedExampleMessages, RECORDED_EXAMPLE_LABEL } from "@/server/ai/recorded-example";
 import { createAssistantTools } from "@/server/ai/proposal-tools";
@@ -132,7 +133,14 @@ export async function POST(request: Request) {
     userMessage,
   ]);
 
-  const assistantModel = await resolveAssistantModel(db, store);
+  const assistantModel =
+    process.env.E2E_MOCK_AI === "1" && store.isDemo
+      ? {
+          kind: "demo" as const,
+          model: createE2eMockModel(store.timezone),
+          providerName: "Test model",
+        }
+      : await resolveAssistantModel(db, store);
   if (assistantModel.kind === "needs-key") {
     return jsonError(
       "Add your own AI key before asking questions. StoreHand never uses the demo key for a real store.",

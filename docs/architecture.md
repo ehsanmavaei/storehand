@@ -22,3 +22,5 @@ Phase 4 adds the Assistant page, saved conversations, streaming answers, and eig
 Phase 5 adds six proposal tools, proposal cards, the Approvals page and the Activity page. A proposal tool can only save a pending preview. Approval is a normal API route that a person starts by pressing Approve. The server applies the change in one PostgreSQL transaction, or changes nothing.
 
 Phase 6 adds the Settings page, encrypted owner AI keys, and CSV import and export. A real store uses only its own Gemini, OpenAI or Anthropic key. Keys are stored with AES-256-GCM and a fresh IV. The browser sees only the last four characters. CSV import is previewed first and saved in one transaction, or not at all. Exported CSV files neutralize spreadsheet formulas.
+
+Phase 7 finishes the landing page and adds an AI eval set, a manual live eval script, Playwright journey tests and axe accessibility checks. Automatic evals use a mock model. The live demo eval is run by hand.

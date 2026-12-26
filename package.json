@@ -21,7 +21,8 @@
     "db:migrate:test": "tsx scripts/migrate.ts --test",
     "db:seed": "tsx scripts/seed.ts",
     "db:setup-test": "tsx scripts/setup-test-db.ts",
-    "ai:check": "tsx scripts/check-ai-model.ts"
+    "ai:check": "tsx scripts/check-ai-model.ts",
+    "eval:live": "tsx scripts/run-live-evals.ts"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.128",
@@ -48,6 +49,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@testing-library/dom": "^10.4.2",

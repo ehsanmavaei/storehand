@@ -32,6 +32,10 @@ A store owner's AI key can spend money and read the questions sent to the provid
 
 A half-imported catalogue would leave the store in a mixed state. The owner first sees a preview and any row errors. If any row is invalid, or the file is over 2 MB or 2,000 rows, nothing is saved. Export prefixes cells that start with `=`, `+`, `-` or `@` so a spreadsheet does not treat them as formulas.
 
+## Why automatic AI checks use a mock model
+
+The live demo model uses a daily free allowance and can answer differently from one run to the next. Automatic checks use a mock model so the tools, database results and approval rule can be tested every time. The live eval is a separate manual script that records the real pass rate, including failures.
+
 ## Sample store images
 
 Northline product images are original illustrated SVG placeholders in `public/sample`. They were created for this project and use the MIT licence.

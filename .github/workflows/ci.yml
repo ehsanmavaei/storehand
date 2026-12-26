@@ -76,5 +76,8 @@ jobs:
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium
 
+      - name: Seed the test database for browser tests
+        run: pnpm db:migrate:test
+
       - name: Browser tests
         run: pnpm test:e2e

@@ -4,13 +4,15 @@ StoreHand lets an online store owner manage the store by typing normal sentences
 
 Live demo: not deployed yet.
 
+![StoreHand landing page](docs/screenshots/landing-1440-light.png)
+
 ## What it does
 
 - Answers questions such as which products are almost sold out, using tables from the database.
 - Prepares changes such as a discount, with old and new prices, and waits for approval.
 - Records approved changes so they can be reviewed and, when it is safe, undone.
 
-This repository is at Phase 6: a store owner can add their own AI key, import and export CSV files, and manage store settings.
+This repository is at Phase 7: the landing page, accessibility checks, AI eval set and browser tests are in place.
 
 ## How approval keeps the store safe
 
@@ -84,6 +86,8 @@ To check that the chosen AI model can stream text and call a tool:
 pnpm ai:check
 ```
 
+Screenshots of the landing page, assistant, products, orders and settings at 360, 768 and 1440 px, in light and dark themes, are in `docs/screenshots`.
+
 ## How to test it
 
 ```bash
@@ -93,6 +97,7 @@ pnpm test
 pnpm build
 pnpm exec playwright install chromium
 pnpm test:e2e
+pnpm eval:live
 ```
 
 On this Windows machine, Playwright's browser download may be blocked. Local browser tests then use Microsoft Edge. GitHub Actions still installs Chromium.
@@ -102,7 +107,9 @@ GitHub Actions runs lint, type check, tests, build and the browser smoke test.
 
 ## AI test results
 
-No AI quality test set has been run yet. That work belongs to Phase 7.
+The eval set has 42 questions in `evals/cases.ts`. Automatic checks use a mock model.
+
+The live demo eval has not been run yet. Run it by hand with `pnpm eval:live`. That command uses the daily demo allowance and writes the model, date, pass rate, speed and failures to `evals/results/latest.json`.
 
 ## Known limits
 
