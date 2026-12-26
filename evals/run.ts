@@ -1,6 +1,6 @@
 import { generateText, isStepCount, type LanguageModel } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
-import { and, eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import { assistantInstructions } from "@/server/ai/instructions";
 import { todayInTimeZone, resolveDateRange } from "@/server/ai/dates";
 import { createAssistantTools } from "@/server/ai/proposal-tools";
@@ -48,9 +48,21 @@ function nextFriday(today: string): string {
 }
 
 async function storeSnapshot(db: Database, storeId: string) {
-  const productRows = await db.select().from(products).where(eq(products.storeId, storeId));
-  const variantRows = await db.select().from(variants).where(eq(variants.storeId, storeId));
-  const discountRows = await db.select().from(discounts).where(eq(discounts.storeId, storeId));
+  const productRows = await db
+    .select()
+    .from(products)
+    .where(eq(products.storeId, storeId))
+    .orderBy(asc(products.id));
+  const variantRows = await db
+    .select()
+    .from(variants)
+    .where(eq(variants.storeId, storeId))
+    .orderBy(asc(variants.id));
+  const discountRows = await db
+    .select()
+    .from(discounts)
+    .where(eq(discounts.storeId, storeId))
+    .orderBy(asc(discounts.id));
   return JSON.stringify({
     products: productRows.map((row) => ({
       id: row.id,

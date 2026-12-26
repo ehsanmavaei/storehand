@@ -154,7 +154,7 @@ export default function HomePage({
 
         <p className="text-sm text-secondary-text">
           <a
-            href="https://github.com"
+            href="https://github.com/ehsanmavaei/storehand"
             className="font-medium text-primary underline-offset-4 hover:underline"
           >
             GitHub

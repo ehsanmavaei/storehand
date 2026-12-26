@@ -2,7 +2,9 @@
 
 StoreHand lets an online store owner manage the store by typing normal sentences. The assistant answers from real store data and prepares changes. It cannot change anything itself. The owner sees exactly what would change and presses Approve.
 
-Live demo: not deployed yet.
+Live demo: the live demo link will be added right after Vercel deploy.
+
+Source code: [https://github.com/ehsanmavaei/storehand](https://github.com/ehsanmavaei/storehand)
 
 ![StoreHand landing page](docs/screenshots/landing-1440-light.png)
 
@@ -12,11 +14,11 @@ Live demo: not deployed yet.
 - Prepares changes such as a discount, with old and new prices, and waits for approval.
 - Records approved changes so they can be reviewed and, when it is safe, undone.
 
-This repository is at Phase 7: the landing page, accessibility checks, AI eval set and browser tests are in place.
+A visitor can press **Try the demo** and get a private copy of the Northline sample store. A store owner can create an account, import products and orders from CSV files, and add their own AI key.
 
 ## How approval keeps the store safe
 
-The AI has no way to write to store data. A proposal tool can only save a pending preview. Approval happens only when a person presses Approve, and the server applies the change in one database transaction.
+The AI has no way to write to store data. A proposal tool can only save a pending preview. Approval happens only when a person presses Approve, and the server applies the change in one database transaction. If a product changed after the preview was made, approval is refused and nothing is written.
 
 ## Simple diagram
 
@@ -39,17 +41,21 @@ Server applies the change only after approval
 
 - Next.js, React, TypeScript
 - Tailwind CSS and shadcn/ui
-- PostgreSQL
+- PostgreSQL, with Neon as the default hosted database
+- Drizzle ORM
+- Better Auth
+- AI SDK
+- Cloudflare Workers AI for the demo
+- Gemini, OpenAI and Anthropic for a store owner's own key
 - Vitest and Playwright
 - GitHub Actions
-- Cloudflare Workers AI for the later demo
-- Vercel for later hosting
+- Vercel for hosting
 
 ## How to run it
 
 You need Node.js 22 and pnpm. Neon is the default database. Docker is optional.
 
-1. Clone the repository and open the project folder.
+1. Clone [https://github.com/ehsanmavaei/storehand](https://github.com/ehsanmavaei/storehand) and open the project folder.
 2. Copy `.env.example` to `.env.local`.
 3. Fill every value in `.env.local`. Keep this file private. Never commit it.
    - Set `DATABASE_URL` to the Neon pooled connection string. The app uses this address.
@@ -102,12 +108,13 @@ pnpm eval:live
 
 On this Windows machine, Playwright's browser download may be blocked. Local browser tests then use Microsoft Edge. GitHub Actions still installs Chromium.
 
-
-GitHub Actions runs lint, type check, tests, build and the browser smoke test.
+GitHub Actions runs lint, type check, tests, build and the browser tests.
 
 ## AI test results
 
 The eval set has 42 questions in `evals/cases.ts`. Automatic checks use a mock model.
+
+The live demo model is `@cf/google/gemma-4-26b-a4b-it` on Cloudflare Workers AI. On 25 December 2026, `pnpm ai:check` confirmed that this model can stream text and return a valid tool call.
 
 The live demo eval has not been run yet. Run it by hand with `pnpm eval:live`. That command uses the daily demo allowance and writes the model, date, pass rate, speed and failures to `evals/results/latest.json`.
 
@@ -119,7 +126,7 @@ The live demo eval has not been run yet. Run it by hand with `pnpm eval:live`. T
 - Demo stores expire after 24 hours. Each visitor can start 20 demo stores a day.
 - Demo assistant answers use Cloudflare Workers AI, with 10 messages per visitor and 80 messages in total each day. When that limit is reached, the rest of the demo still works and a recorded example is shown.
 - Neon is the default database. Docker is optional and only needed for the local PostgreSQL containers in `docker-compose.yml`.
-- The live site is not deployed yet.
+- The live demo link will be added right after Vercel deploy.
 
 ## Future ideas
 
@@ -135,4 +142,4 @@ These are out of scope for version 1:
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+MIT. Copyright 2026 Ehsan Mavaei. See [LICENSE](LICENSE).
