@@ -2,6 +2,7 @@
 
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { EXAMPLE_QUESTIONS, TOOL_PROGRESS } from "@/server/ai/limits";
@@ -194,10 +195,15 @@ export function AssistantChat({
               <h2 className="text-base font-semibold">Add an AI key</h2>
               <p className="mt-2 text-sm text-secondary-text">
                 This store needs its own AI key before the assistant can answer.
-                StoreHand never uses the demo key for a real store. Key setup
-                arrives in the next settings phase. Products and orders still
-                work.
+                StoreHand never uses the demo key for a real store. Add a key in
+                Settings. Products and orders still work.
               </p>
+              <Link
+                href="/app/settings"
+                className="mt-4 inline-flex h-11 min-h-11 items-center rounded-[10px] bg-primary px-4 text-sm font-medium text-primary-foreground"
+              >
+                Open Settings
+              </Link>
             </div>
           ) : null}
 

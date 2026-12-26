@@ -20,3 +20,5 @@ Phase 3 adds one-click private demo stores, Better Auth email and password accou
 Phase 4 adds the Assistant page, saved conversations, streaming answers, and eight read-only tools. The server passes the current store into those tools. Demo answers use Cloudflare Workers AI. Daily demo usage is counted in PostgreSQL. A real store without its own key is asked for a key and never uses the demo key.
 
 Phase 5 adds six proposal tools, proposal cards, the Approvals page and the Activity page. A proposal tool can only save a pending preview. Approval is a normal API route that a person starts by pressing Approve. The server applies the change in one PostgreSQL transaction, or changes nothing.
+
+Phase 6 adds the Settings page, encrypted owner AI keys, and CSV import and export. A real store uses only its own Gemini, OpenAI or Anthropic key. Keys are stored with AES-256-GCM and a fresh IV. The browser sees only the last four characters. CSV import is previewed first and saved in one transaction, or not at all. Exported CSV files neutralize spreadsheet formulas.

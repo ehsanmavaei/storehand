@@ -11,6 +11,7 @@ const links = [
   { href: "/app/orders", label: "Orders" },
   { href: "/app/approvals", label: "Approvals" },
   { href: "/app/activity", label: "Activity" },
+  { href: "/app/settings", label: "Settings" },
 ];
 
 export function AppNav({
@@ -89,7 +90,7 @@ export function AppNav({
         className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-surface md:hidden"
       >
         <div className="grid grid-cols-5">
-          {links.map((link) => {
+          {links.filter((link) => link.href !== "/app/settings").map((link) => {
             const active =
               link.href === "/app"
                 ? pathname === "/app"

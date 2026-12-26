@@ -10,7 +10,7 @@ Live demo: not deployed yet.
 - Prepares changes such as a discount, with old and new prices, and waits for approval.
 - Records approved changes so they can be reviewed and, when it is safe, undone.
 
-This repository is at Phase 5: the assistant can prepare a change, and the owner must press Approve before anything is applied.
+This repository is at Phase 6: a store owner can add their own AI key, import and export CSV files, and manage store settings.
 
 ## How approval keeps the store safe
 
@@ -74,7 +74,7 @@ pnpm db:migrate:test
 ```
 
 5. Open [http://localhost:3000](http://localhost:3000).
-6. Press **Try the demo** to open a private copy of the Northline sample store, or create an account and then create a store. The demo opens on the Assistant page. A real store without its own AI key can still use Products and Orders.
+6. Press **Try the demo** to open a private copy of the Northline sample store, or create an account and then create a store. The demo opens on the Assistant page. A real store can import products and orders from Settings, add its own Gemini, OpenAI or Anthropic key, and then use the assistant. Without a key, the assistant asks for one and never uses the demo key.
 
 If a required environment value is missing, the app stops at startup and names the missing variables.
 
@@ -106,8 +106,9 @@ No AI quality test set has been run yet. That work belongs to Phase 7.
 
 ## Known limits
 
-- Phase 5 can prepare and approve changes. A new account still needs its own AI key, which comes in Phase 6.
-- A new account store starts empty. CSV import and the owner's own AI key come in Phase 6.
+- A new account store starts empty. Import products and orders from Settings, then add an AI key.
+- StoreHand accepts only Gemini, OpenAI and Anthropic keys. It never allows a custom AI web address.
+- Saved AI keys are encrypted. The Settings page shows only the last four characters.
 - Demo stores expire after 24 hours. Each visitor can start 20 demo stores a day.
 - Demo assistant answers use Cloudflare Workers AI, with 10 messages per visitor and 80 messages in total each day. When that limit is reached, the rest of the demo still works and a recorded example is shown.
 - Neon is the default database. Docker is optional and only needed for the local PostgreSQL containers in `docker-compose.yml`.

@@ -21,7 +21,7 @@ import {
   saveConversationMessages,
 } from "@/server/ai/conversations";
 import { ASSISTANT_LIMITS } from "@/server/ai/limits";
-import { createDemoModel, resolveAssistantAccess } from "@/server/ai/provider";
+import { resolveAssistantAccess, resolveAssistantModel } from "@/server/ai/provider";
 import { recordedExampleMessages, RECORDED_EXAMPLE_LABEL } from "@/server/ai/recorded-example";
 import { createAssistantTools } from "@/server/ai/proposal-tools";
 import { consumeDemoAiUsage, demoVisitorScope } from "@/server/ai/usage";
@@ -132,11 +132,18 @@ export async function POST(request: Request) {
     userMessage,
   ]);
 
-  const demoModel = createDemoModel();
+  const assistantModel = await resolveAssistantModel(db, store);
+  if (assistantModel.kind === "needs-key") {
+    return jsonError(
+      "Add your own AI key before asking questions. StoreHand never uses the demo key for a real store.",
+      403,
+      { code: "needs-key" },
+    );
+  }
   let invalidToolRetries = 0;
 
   const result = streamText({
-    model: demoModel.model,
+    model: assistantModel.model,
     instructions: assistantInstructions({
       storeName: store.name,
       timezone: store.timezone,
