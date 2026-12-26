@@ -2,7 +2,7 @@
 
 StoreHand lets an online store owner manage the store by typing normal sentences. The assistant answers from real store data and prepares changes. It cannot change anything itself. The owner sees exactly what would change and presses Approve.
 
-Live demo: the live demo link will be added right after Vercel deploy.
+Live demo: [https://storehand.ehsanmavaei.ir](https://storehand.ehsanmavaei.ir)
 
 Source code: [https://github.com/ehsanmavaei/storehand](https://github.com/ehsanmavaei/storehand)
 
@@ -126,7 +126,6 @@ The live demo eval has not been run yet. Run it by hand with `pnpm eval:live`. T
 - Demo stores expire after 24 hours. Each visitor can start 20 demo stores a day.
 - Demo assistant answers use Cloudflare Workers AI, with 10 messages per visitor and 80 messages in total each day. When that limit is reached, the rest of the demo still works and a recorded example is shown.
 - Neon is the default database. Docker is optional and only needed for the local PostgreSQL containers in `docker-compose.yml`.
-- The live demo link will be added right after Vercel deploy.
 
 ## Future ideas
 
