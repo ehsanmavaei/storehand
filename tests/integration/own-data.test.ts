@@ -227,18 +227,19 @@ describe("own AI key and own data", () => {
       });
       expect(asked.toolResults[0]?.output).toMatchObject({ kind: "lowStock" });
 
+      const approvalNow = new Date();
       const preview = await buildPricePreview(
         db,
         store,
         { productIds: [shirt.id], newPriceMinor: 5400 },
-        now,
+        approvalNow,
       );
       const proposal = await savePendingProposal(db, {
         storeId: store.id,
         type: "price",
         input: { productIds: [shirt.id], newPriceMinor: 5400 },
         preview,
-        now,
+        now: approvalNow,
       });
       const approved = await approveProposalApi(db, store, proposal.id);
       expect(approved.status).toBe(200);
