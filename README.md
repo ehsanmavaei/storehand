@@ -1,5 +1,7 @@
 # StoreHand
 
+[![CI](https://github.com/ehsanmavaei/storehand/actions/workflows/ci.yml/badge.svg)](https://github.com/ehsanmavaei/storehand/actions/workflows/ci.yml)
+
 StoreHand lets an online store owner manage the store by typing normal sentences. The assistant answers from real store data and prepares changes. It cannot change anything itself. The owner sees exactly what would change and presses Approve.
 
 Live demo: [https://storehand.ehsanmavaei.ir](https://storehand.ehsanmavaei.ir)
@@ -7,6 +9,8 @@ Live demo: [https://storehand.ehsanmavaei.ir](https://storehand.ehsanmavaei.ir)
 Source code: [https://github.com/ehsanmavaei/storehand](https://github.com/ehsanmavaei/storehand)
 
 ![StoreHand landing page](docs/screenshots/landing-1440-light.png)
+
+![StoreHand assistant](docs/screenshots/assistant-1440-light.png)
 
 ## What it does
 
@@ -105,8 +109,6 @@ pnpm exec playwright install chromium
 pnpm test:e2e
 pnpm eval:live
 ```
-
-On this Windows machine, Playwright's browser download may be blocked. Local browser tests then use Microsoft Edge. GitHub Actions still installs Chromium.
 
 GitHub Actions runs lint, type check, tests, build and the browser tests.
 
